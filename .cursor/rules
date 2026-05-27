@@ -1,0 +1,28 @@
+# MoyennePro Cursor Rules
+
+## Language
+- Kotlin only. No Java.
+
+## UI
+- Jetpack Compose only. No XML layouts for UI.
+- Use Material 3 (`androidx.compose.material3.*`) and expressive motion.
+- RTL-safe layouts (start/end, no left/right assumptions).
+- Accessibility: semantics + contentDescription for interactive icons.
+
+## Architecture
+- MVVM + Clean Architecture.
+- Presentation: ViewModel exposes `StateFlow<UiState>` with immutable state.
+- Domain: UseCases, pure Kotlin; no Android/Room/DataStore imports.
+- Data: Room + DataStore, repository impl; UI never touches DB directly.
+
+## Grade logic
+- All grade calculations MUST go through `domain/calculator/GradeCalculator`.
+- Standard modules: Final = 0.33*CC + 0.67*Exam.
+- Anglais: Final = Exam only.
+- Semester average: weighted sum / total coeff; skip null finals.
+- Pass threshold: >= 10.00 = Admis else Rattrapage.
+
+## Code style
+- Every public function must have KDoc.
+- Prefer sealed interfaces/classes for UiState and typed failures.
+- Avoid magic numbers; use constants.
